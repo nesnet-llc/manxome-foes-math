@@ -23,7 +23,7 @@ At degree N one constant signal suffices to isolate the target word. A truth-tab
 
 The rules act on Boolean functions. Degree d means a sum of tables, each reading at most d variables, equivalently multilinear degree at most d on the cube. Proofs can add, multiply within the actual degree cap, apply additive maps, change rings by local implication, and learn forbidden patterns through contradictions under pins. Learned patterns have width at most d. Reuse, the number of rounds and separate histories for different rows are unrestricted. Intermediate coefficients may belong to different commutative rings with identity.
 
-This proof uses sparse parity checks and a graph pigeonhole constraint. It leaves an earlier two-prime construction unverified. The theorem concerns the displayed certificates with a signal nonzero at the model. It allows neither an inference from arbitrary successful guesses nor an inference from arbitrary external elimination steps. It does not analyze the runtime of general SAT algorithms, positivity proofs or unrestricted preprocessing. It does not decide P versus NP.
+This proof uses sparse parity checks and a graph pigeonhole constraint. It leaves an earlier two-prime construction unverified. The theorem concerns the displayed certificates with a signal nonzero at the model. It allows neither an inference from arbitrary successful guesses nor an inference from arbitrary external elimination steps. It does not analyze the runtime of general SAT algorithms, positivity proofs or unrestricted preprocessing.
 
 ## Navigate the proofs
 

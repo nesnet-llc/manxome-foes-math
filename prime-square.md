@@ -13,7 +13,7 @@ For each prime **p ≥ 5** there is a single strict 3-CNF with three distinct va
 - There is a one-round direct span refutation over the prime field at support 3p. The number of terms can be very large.
 - Counting variables plus clauses as N, arbitrarily large examples satisfy N ≤ 25,920 d² (⌊log₂(18N²)⌋ + 1) for every successful semantic width d. In particular a fixed support cutoff is incomplete. Truth-table expansion proves completeness at full variable support.
 
-The parameter d counts Boolean coordinates per summand. The direct rule charges the two scopes separately, including any overlap. Expressions are functions on the Boolean cube. Exchanging local patterns permits deductions from earlier rounds, while unrestricted reuse of nonlocal intermediate equations lies outside the model. A support lower bound alone gives no general algorithmic time lower bound. **P versus NP remains open.**
+The parameter d counts Boolean coordinates per summand. The direct rule charges the two scopes separately, including any overlap. Expressions are functions on the Boolean cube. Exchanging local patterns permits deductions from earlier rounds, while unrestricted reuse of nonlocal intermediate equations lies outside the model. A support lower bound alone gives no general algorithmic time lower bound.
 
 This proof uses a different witness family from the original note. It constructs whole-row and whole-column arithmetic with shared bit names in place of port cycles. Equality of functions and classical choices serve the existence proof. The Lean theorem concerns the resulting finite formulas. It gives no efficient generator. The paper identifies related work and makes no priority claim.
 

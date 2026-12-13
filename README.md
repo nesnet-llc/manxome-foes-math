@@ -23,7 +23,7 @@ How much can algebraic deductions tell us about a Boolean formula when each step
 | **03** · Modular deductions and clause learning | At fixed total degree, the defined system admits no polynomial upper bound on the number of distinct learned clauses. Reuse and arbitrary learned widths are allowed. | [PDF](reuse/output/pdf/ModularReuse.pdf) · [Guide](reuse/README.md) · [Lean](PlatosKey/Reuse/Canonical.lean#L52) |
 | **04** · Unique-solution readouts | At sufficiently small linear degree, certified kernel tests have exponential ambiguity over every field. Separating eigenvalue certificates are impossible in every finite dimension. | [PDF](unique/output/pdf/UniqueReadouts.pdf) · [Guide](unique/README.md) · [Lean](PlatosKey/Unique/Paper.lean#L18) |
 
-The four studies use different resource measures. The [research overview](RESEARCH.md) explains the exact quantifiers and where the results stop. **P versus NP remains open.** The statements concern specified proof systems and impose no general running-time lower bound on SAT solvers.
+The [research overview](RESEARCH.md) explains which deductions each proof system allows and what each bound measures.
 
 ## Verify
 
