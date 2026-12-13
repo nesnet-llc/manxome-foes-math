@@ -1,0 +1,39 @@
+name: Verify Lean proofs
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      LEAN_NUM_THREADS: '3'
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned release of Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.35.0"
+          cd "$RUNNER_TEMP"
+          file=lean-4.35.0-linux.tar.zst
+          curl --fail --show-error --silent --location --retry 4 --output "$file" \
+            "https://github.com/leanprover/lean4/releases/download/v4.35.0/$file"
+          echo "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d  $file" | sha256sum --check
+          tar --zstd -xf "$file"
+          echo "$RUNNER_TEMP/lean-4.35.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Build, audit and reproduce the examples
+        run: python3 verify_all.py --cache
+      - name: Replay in a fresh kernel and check the exports
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        run: python3 verify_all.py --fresh --second

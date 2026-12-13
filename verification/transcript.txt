@@ -1,0 +1,104 @@
+mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+$ lean --version
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+$ lake exe cache get Mathlib.Algebra.BigOperators.Field Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Algebra.Field.ZMod Mathlib.Data.Fintype.BigOperators Mathlib.Data.Fintype.Pi Mathlib.Data.Fintype.Powerset Mathlib.Data.Fintype.Sum Mathlib.Data.Nat.Choose.Lucas Mathlib.Data.Nat.Log Mathlib.Data.Nat.Prime.Infinite Mathlib.Data.ZMod.Basic Mathlib.GroupTheory.Coset.Card Mathlib.Tactic.Ring
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 1613 file(s)
+$ lake build PlatosKey
+✔ [1643/1645] Built PlatosKey.Size (6.4s)
+✔ [1644/1645] Built PlatosKey (5.9s)
+Build completed successfully (1645 jobs).
+$ lake env lean Audit.lean
+structure PlatosKey.Clause (V : Type) : Type
+number of parameters: 1
+fields:
+  PlatosKey.Clause.vars : Finset V
+  PlatosKey.Clause.three : self.vars.card = 3
+  PlatosKey.Clause.pattern : PlatosKey.Word V
+constructor:
+  PlatosKey.Clause.mk {V : Type} (vars : Finset V) (three : vars.card = 3) (pattern : PlatosKey.Word V) :
+    PlatosKey.Clause V
+def PlatosKey.Clause.fails : {V : Type} → PlatosKey.Clause V → PlatosKey.Word V → Prop :=
+fun {V} c x => PlatosKey.Agree id c.vars x c.pattern
+def PlatosKey.Satisfiable : {V : Type} → Finset (PlatosKey.Clause V) → Prop :=
+fun {V} Φ => ∃ x, ∀ c ∈ Φ, ¬c.fails x
+def PlatosKey.Reads : {V A K : Type} → (V → A) → Finset A → ((V → Bool) → K) → Prop :=
+fun {V A K} owner s f => ∀ (x y : V → Bool), PlatosKey.Agree owner s x y → f x = f y
+def PlatosKey.Weighted : {V R : Type} → [CommRing R] → Finset (PlatosKey.Clause V) → (PlatosKey.Word V → R) → Prop :=
+fun {V R} [CommRing R] Φ f => ∃ wt, ∀ (w : PlatosKey.Word V), ∑ c ∈ Φ, wt c * PlatosKey.failVal R c w = f w
+def PlatosKey.Allowed : {V : Type} →
+  Finset (PlatosKey.Clause V) →
+    ℕ → (Finset V → PlatosKey.Word V → Prop) → {K : Type} → [Field K] → (PlatosKey.Word V → K) → Prop :=
+fun {V} Φ d prev {K} [Field K] f =>
+  ∃ t,
+    t.card ≤ d ∧
+      PlatosKey.Reads id t f ∧
+        ((∃ c ∈ Φ, ∀ (x : PlatosKey.Word V), f x ≠ 0 → c.fails x) ∨
+          ∀ (x : PlatosKey.Word V), f x ≠ 0 → ∃ u ⊆ t, prev u x)
+def PlatosKey.Banned : {V : Type} → Finset (PlatosKey.Clause V) → ℕ → ℕ → Finset V → PlatosKey.Word V → Prop :=
+fun {V} Φ d x x_1 x_2 =>
+  Nat.brecOn (motive := fun x => Finset V → PlatosKey.Word V → Prop) x (PlatosKey.Banned._f Φ d) x_1 x_2
+def PlatosKey.Refutes : {V : Type} → Finset (PlatosKey.Clause V) → ℕ → Prop :=
+fun {V} Φ d => ∃ r x, PlatosKey.Banned Φ d r ∅ x
+def PlatosKey.Span.Term : {V K : Type} →
+  [Field K] → Finset (PlatosKey.Clause V) → ℕ → (Finset V → PlatosKey.Word V → Prop) → (PlatosKey.Word V → K) → Prop :=
+fun {V K} [Field K] Φ d prev f =>
+  ∃ s b t v a,
+    s.card + t.card ≤ d ∧ ((∃ c ∈ Φ, s = c.vars ∧ b = c.pattern) ∨ prev s b) ∧ f = PlatosKey.Span.productTerm s b t v a
+def PlatosKey.Span.Refutes : {V : Type} → Finset (PlatosKey.Clause V) → ℕ → Prop :=
+fun {V} Φ d => ∃ r b, PlatosKey.Span.Ban Φ d r ∅ b
+PlatosKey.Span.note {p : ℕ} (hp : Nat.Prime p) (large : 5 ≤ p) :
+  ∃ V x Φ,
+    Fintype.card V ≤ 3 * PlatosKey.clauseBound p ∧
+      Φ.card ≤ PlatosKey.clauseBound p ∧
+        ¬PlatosKey.Satisfiable Φ ∧
+          (PlatosKey.Weighted Φ fun x => ↑p) ∧
+            ¬PlatosKey.Span.Refutes Φ (p / 100) ∧
+              (∀ (d : ℕ), 2 * d + 2 < p → ¬PlatosKey.Span.Refutes Φ d) ∧
+                ∀ (w : PlatosKey.Word V), PlatosKey.Span.Ban Φ (3 * p) 1 ∅ w
+PlatosKey.primeSquare {p : ℕ} (hp : Nat.Prime p) (large : 5 ≤ p) :
+  ∃ V x Φ,
+    Fintype.card V ≤ 3 * PlatosKey.clauseBound p ∧
+      Φ.card ≤ PlatosKey.clauseBound p ∧
+        ¬PlatosKey.Satisfiable Φ ∧
+          (PlatosKey.Weighted Φ fun x => ↑p) ∧
+            (∀ (d : ℕ), 2 * d + 2 < p → ¬PlatosKey.Refutes Φ d) ∧
+              ∀ (w : PlatosKey.Word V), PlatosKey.Banned Φ (3 * p) 1 ∅ w
+PlatosKey.no_fixed_cutoff (d : ℕ) : ∃ V x Φ, ¬PlatosKey.Satisfiable Φ ∧ ¬PlatosKey.Refutes Φ d
+PlatosKey.Upper.one_round {V : Type} {p : ℕ} [Fact (Nat.Prime p)] {Φ : Finset (PlatosKey.Clause V)}
+  (h : PlatosKey.Weighted Φ fun x => ↑p) (w : PlatosKey.Word V) : PlatosKey.Banned Φ (3 * p) 1 ∅ w
+PlatosKey.Span.exhaustive {V : Type} [Fintype V] {Φ : Finset (PlatosKey.Clause V)} (h : ¬PlatosKey.Satisfiable Φ) :
+  PlatosKey.Span.Refutes Φ (Fintype.card V)
+PlatosKey.size_lower_bound (threshold : ℕ) :
+  ∃ V x Φ,
+    threshold < PlatosKey.inputSize Φ ∧
+      ¬PlatosKey.Satisfiable Φ ∧
+        ∀ (d : ℕ),
+          PlatosKey.Refutes Φ d →
+            PlatosKey.inputSize Φ ≤ 25920 * d ^ 2 * (Nat.log 2 (18 * PlatosKey.inputSize Φ ^ 2) + 1)
+'PlatosKey.Weighted.unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.bans_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.uniformAtlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Draw.matchingAtlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.field_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Compiler.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Upper.one_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.primeSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.no_fixed_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Span.embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Span.one_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Span.note' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Span.exhaustive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.size_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  15 declarations audited
+$ lake env leanchecker --fresh -v PlatosKey
+replaying PlatosKey with --fresh
+PASS  Lean kernel replay from empty environment
+$ lake env leanexport PlatosKey -- PlatosKey.Compiler.compile PlatosKey.Draw.matchingAtlas PlatosKey.Span.embed PlatosKey.Span.exhaustive PlatosKey.Span.note PlatosKey.Span.one_round PlatosKey.Upper.one_round PlatosKey.Weighted.unsat PlatosKey.bans_sound PlatosKey.field_barrier PlatosKey.glue PlatosKey.no_fixed_cutoff PlatosKey.primeSquare PlatosKey.size_lower_bound PlatosKey.uniformAtlas
+$ nanoda_bin <temporary config>
+Checked 12565 declarations with no errors
+PASS  Nanoda verified all exported claims and their dependencies
+All requested checks passed.

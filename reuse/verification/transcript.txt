@@ -1,0 +1,186 @@
+mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+$ lean --version
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+$ lake exe cache get Mathlib.Algebra.BigOperators.Field Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Algebra.Field.ZMod Mathlib.Data.Fintype.BigOperators Mathlib.Data.Fintype.Pi Mathlib.Data.Fintype.Powerset Mathlib.Data.Fintype.Sum Mathlib.Data.Nat.Choose.Lucas Mathlib.Data.Nat.Log Mathlib.Data.Nat.Prime.Infinite Mathlib.Data.ZMod.Basic Mathlib.GroupTheory.Coset.Card Mathlib.Tactic.Ring
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 1613 file(s)
+$ lake build PlatosKey.Reuse.Paper
+✔ [1260/1260] Built PlatosKey.Reuse.Paper (6.7s)
+Build completed successfully (1260 jobs).
+$ lake env lean reuse/Audit.lean
+structure PlatosKey.Clause (V : Type) : Type
+number of parameters: 1
+fields:
+  PlatosKey.Clause.vars : Finset V
+  PlatosKey.Clause.three : self.vars.card = 3
+  PlatosKey.Clause.pattern : PlatosKey.Word V
+constructor:
+  PlatosKey.Clause.mk {V : Type} (vars : Finset V) (three : vars.card = 3) (pattern : PlatosKey.Word V) :
+    PlatosKey.Clause V
+def PlatosKey.Clause.fails : {V : Type} → PlatosKey.Clause V → PlatosKey.Word V → Prop :=
+fun {V} c x => PlatosKey.Agree id c.vars x c.pattern
+def PlatosKey.Satisfiable : {V : Type} → Finset (PlatosKey.Clause V) → Prop :=
+fun {V} Φ => ∃ x, ∀ c ∈ Φ, ¬c.fails x
+def PlatosKey.Reuse.On : {P H R : Type} → Finset P → ((P → H) → R) → Prop :=
+fun {P H R} s f => ∀ (x y : P → H), (∀ i ∈ s, x i = y i) → f x = f y
+inductive PlatosKey.Reuse.Pieces : {P H R : Type} →
+  [CommRing R] → (Finset P → ((P → H) → R) → Prop) → ((P → H) → R) → Prop
+number of parameters: 5
+constructors:
+PlatosKey.Reuse.Pieces.zero : ∀ {P H R : Type} [inst : CommRing R] {A : Finset P → ((P → H) → R) → Prop},
+  PlatosKey.Reuse.Pieces A 0
+PlatosKey.Reuse.Pieces.one : ∀ {P H R : Type} [inst : CommRing R] {A : Finset P → ((P → H) → R) → Prop} {s : Finset P}
+  {f : (P → H) → R}, PlatosKey.Reuse.On s f → A s f → PlatosKey.Reuse.Pieces A f
+PlatosKey.Reuse.Pieces.plus : ∀ {P H R : Type} [inst : CommRing R] {A : Finset P → ((P → H) → R) → Prop}
+  {f g : (P → H) → R}, PlatosKey.Reuse.Pieces A f → PlatosKey.Reuse.Pieces A g → PlatosKey.Reuse.Pieces A (f + g)
+def PlatosKey.Reuse.Low : {P H R : Type} → [CommRing R] → ℕ → ((P → H) → R) → Prop :=
+fun {P H R} [CommRing R] d f => PlatosKey.Reuse.Pieces (fun s x => s.card ≤ d) f
+structure PlatosKey.Reuse.Block (V : Type) : Type
+number of parameters: 1
+fields:
+  PlatosKey.Reuse.Block.vars : Finset V
+  PlatosKey.Reuse.Block.pat : PlatosKey.Word V
+constructor:
+  PlatosKey.Reuse.Block.mk {V : Type} (vars : Finset V) (pat : PlatosKey.Word V) : PlatosKey.Reuse.Block V
+def PlatosKey.Reuse.Block.hit : {V : Type} → PlatosKey.Reuse.Block V → PlatosKey.Word V → Prop :=
+fun {V} c x => ∀ v ∈ c.vars, x v = c.pat v
+def PlatosKey.Reuse.Known : {V : Type} →
+  Finset (PlatosKey.Clause V) → Finset (PlatosKey.Reuse.Block V) → PlatosKey.Reuse.Block V → Prop :=
+fun {V} Φ B c => (∃ a ∈ Φ, PlatosKey.Reuse.input a = c) ∨ c ∈ B
+inductive PlatosKey.Reuse.Derive : {V : Type} →
+  Finset (PlatosKey.Clause V) →
+    Finset (PlatosKey.Reuse.Block V) →
+      PlatosKey.Reuse.Block V → ℕ → {R : Type} → [CommRing R] → (PlatosKey.Word V → R) → Prop
+number of parameters: 5
+constructors:
+PlatosKey.Reuse.Derive.seed : ∀ {V : Type} {Φ : Finset (PlatosKey.Clause V)} {B : Finset (PlatosKey.Reuse.Block V)}
+  {c : PlatosKey.Reuse.Block V} {d : ℕ} {R : Type} [inst : CommRing R] {t : Finset V} {f : PlatosKey.Word V → R}
+  {b : PlatosKey.Reuse.Block V},
+  PlatosKey.Reuse.Known Φ B b →
+    t.card ≤ d →
+      PlatosKey.Reuse.On t f →
+        (∀ (w : PlatosKey.Word V), c.hit w → f w ≠ 0 → b.hit w) → PlatosKey.Reuse.Derive Φ B c d f
+PlatosKey.Reuse.Derive.add : ∀ {V : Type} {Φ : Finset (PlatosKey.Clause V)} {B : Finset (PlatosKey.Reuse.Block V)}
+  {c : PlatosKey.Reuse.Block V} {d : ℕ} {R : Type} [inst : CommRing R] {f g : PlatosKey.Word V → R},
+  PlatosKey.Reuse.Derive Φ B c d f → PlatosKey.Reuse.Derive Φ B c d g → PlatosKey.Reuse.Derive Φ B c d (f + g)
+PlatosKey.Reuse.Derive.mul : ∀ {V : Type} {Φ : Finset (PlatosKey.Clause V)} {B : Finset (PlatosKey.Reuse.Block V)}
+  {c : PlatosKey.Reuse.Block V} {d : ℕ} {R : Type} [inst : CommRing R] {f g : PlatosKey.Word V → R},
+  PlatosKey.Reuse.Derive Φ B c d f →
+    PlatosKey.Reuse.Low d g → PlatosKey.Reuse.Low d (f * g) → PlatosKey.Reuse.Derive Φ B c d (f * g)
+PlatosKey.Reuse.Derive.change : ∀ {V : Type} {Φ : Finset (PlatosKey.Clause V)} {B : Finset (PlatosKey.Reuse.Block V)}
+  {c : PlatosKey.Reuse.Block V} {d : ℕ} {R S : Type} [inst : CommRing R] [inst_1 : CommRing S]
+  {f : PlatosKey.Word V → R} {g : PlatosKey.Word V → S} {t : Finset V},
+  PlatosKey.Reuse.Derive Φ B c d f →
+    t.card ≤ d →
+      PlatosKey.Reuse.On t f →
+        PlatosKey.Reuse.On t g → (∀ (w : PlatosKey.Word V), f w = 0 → g w = 0) → PlatosKey.Reuse.Derive Φ B c d g
+PlatosKey.Reuse.Derive.linear : ∀ {V : Type} {Φ : Finset (PlatosKey.Clause V)} {B : Finset (PlatosKey.Reuse.Block V)}
+  {c : PlatosKey.Reuse.Block V} {d : ℕ} {R S : Type} [inst : CommRing R] [inst_1 : CommRing S]
+  {f : PlatosKey.Word V → R} (a : R → S),
+  a 0 = 0 →
+    (∀ (u v : R), a (u + v) = a u + a v) → PlatosKey.Reuse.Derive Φ B c d f → PlatosKey.Reuse.Derive Φ B c d (a ∘ f)
+def PlatosKey.Reuse.Learn : {V : Type} →
+  Finset (PlatosKey.Clause V) → ℕ → Finset (PlatosKey.Reuse.Block V) → PlatosKey.Reuse.Block V → Prop :=
+fun {V} Φ d B c => ∃ R x b, b ≠ 0 ∧ PlatosKey.Reuse.Derive Φ B c d fun x => b
+inductive PlatosKey.Reuse.Run : {V : Type} → Finset (PlatosKey.Clause V) → ℕ → Finset (PlatosKey.Reuse.Block V) → Prop
+number of parameters: 3
+constructors:
+PlatosKey.Reuse.Run.nil : ∀ {V : Type} {Φ : Finset (PlatosKey.Clause V)} {d : ℕ}, PlatosKey.Reuse.Run Φ d ∅
+PlatosKey.Reuse.Run.step : ∀ {V : Type} {Φ : Finset (PlatosKey.Clause V)} {d : ℕ} {B : Finset (PlatosKey.Reuse.Block V)}
+  {c : PlatosKey.Reuse.Block V},
+  PlatosKey.Reuse.Run Φ d B → PlatosKey.Reuse.Learn Φ d B c → PlatosKey.Reuse.Run Φ d (insert c B)
+def PlatosKey.Reuse.Refutes : {V : Type} → Finset (PlatosKey.Clause V) → ℕ → Finset (PlatosKey.Reuse.Block V) → Prop :=
+fun {V} Φ d B => PlatosKey.Reuse.Run Φ d B ∧ PlatosKey.Reuse.bot V ∈ B
+def PlatosKey.Reuse.canonical : {V : Type} → PlatosKey.Reuse.Block V → PlatosKey.Reuse.Block V :=
+fun {V} b => { vars := b.vars, pat := fun i => if i ∈ b.vars then b.pat i else false }
+def PlatosKey.Reuse.cost : {V : Type} → Finset (PlatosKey.Reuse.Block V) → ℕ :=
+fun {V} B => (Finset.image PlatosKey.Reuse.canonical B).card
+def PlatosKey.Reuse.size : {V : Type} → [Fintype V] → Finset (PlatosKey.Clause V) → ℕ :=
+fun {V} [Fintype V] Φ => Fintype.card V + Φ.card
+def PlatosKey.Reuse.PolyBound : ℕ → ℕ → ℕ → Prop :=
+fun d A r =>
+  ∀ (V : Type) [inst : Fintype V] (Φ : Finset (PlatosKey.Clause V)),
+    ¬PlatosKey.Satisfiable Φ → ∃ B, PlatosKey.Reuse.Refutes Φ d B ∧ B.card ≤ A * (PlatosKey.Reuse.size Φ + 1) ^ r
+def PlatosKey.Reuse.Encodes : {P H V : Type} → Finset (PlatosKey.Clause V) → PlatosKey.Reuse.View V P H → Prop :=
+fun {P H V} Φ e => ∀ c ∈ Φ, ∃ s, s.card ≤ 3 ∧ ∀ (x : P → H), Set.InjOn x ↑s → ¬c.fails (e.word x)
+def PlatosKey.Reuse.budget : ℕ → ℕ :=
+fun n => n * (n + 1)
+'PlatosKey.Reuse.killed_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.core_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.bottleneck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.reuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.sum_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.learn_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.split_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.canonical_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.no_shared_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.tally' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.Example.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.Example.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.Example.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.On.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.On.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.Null.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.Legal.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.Pieces.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.Miss.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.Lower.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.diff_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.diff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.diff_absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.Miss.diff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.legal_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.private_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.View.local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.View.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.Bad.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.no_learn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.weaken' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.resolve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.liftSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.PHP.local_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.PHP.legal_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.PHP.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.PHP.num_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.PHP.num_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.PHP.instance_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.gather' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.Bad.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.Bad.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.Bad.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.cubic' depends on axioms: [propext, Quot.sound]
+'PlatosKey.Reuse.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.superpolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Reuse.no_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  68 declarations audited
+$ lake env leanchecker --fresh -v PlatosKey.Reuse.Paper
+replaying PlatosKey.Reuse.Paper with --fresh
+PASS  Lean kernel replay from empty environment
+$ lake env leanexport PlatosKey.Reuse.Paper -- PlatosKey.Reuse.Bad.localize PlatosKey.Reuse.Bad.map PlatosKey.Reuse.Bad.product PlatosKey.Reuse.Bad.shrink PlatosKey.Reuse.Example.branch PlatosKey.Reuse.Example.first PlatosKey.Reuse.Example.shared PlatosKey.Reuse.Legal.sub PlatosKey.Reuse.Lower.sub PlatosKey.Reuse.Miss.diff_eq PlatosKey.Reuse.Miss.sub PlatosKey.Reuse.Null.add PlatosKey.Reuse.On.add PlatosKey.Reuse.On.up PlatosKey.Reuse.PHP.impossible PlatosKey.Reuse.PHP.instance_exists PlatosKey.Reuse.PHP.legal_rule PlatosKey.Reuse.PHP.local_rule PlatosKey.Reuse.PHP.num_bits PlatosKey.Reuse.PHP.num_tests PlatosKey.Reuse.Pieces.map PlatosKey.Reuse.View.local PlatosKey.Reuse.View.low PlatosKey.Reuse.bottleneck PlatosKey.Reuse.canonical_hit PlatosKey.Reuse.compile PlatosKey.Reuse.complete PlatosKey.Reuse.core_step PlatosKey.Reuse.count PlatosKey.Reuse.cubic PlatosKey.Reuse.diff_absent PlatosKey.Reuse.diff_add PlatosKey.Reuse.diff_zero PlatosKey.Reuse.direct PlatosKey.Reuse.drop PlatosKey.Reuse.exponential PlatosKey.Reuse.extend PlatosKey.Reuse.family PlatosKey.Reuse.fixed PlatosKey.Reuse.gather PlatosKey.Reuse.growth PlatosKey.Reuse.incidence PlatosKey.Reuse.invariant PlatosKey.Reuse.killed_core PlatosKey.Reuse.learn_bit PlatosKey.Reuse.legal_fix PlatosKey.Reuse.liftSlice PlatosKey.Reuse.no_learn PlatosKey.Reuse.no_polynomial PlatosKey.Reuse.no_shared_polynomial PlatosKey.Reuse.normalize PlatosKey.Reuse.normalized PlatosKey.Reuse.peel PlatosKey.Reuse.present PlatosKey.Reuse.private_drop PlatosKey.Reuse.project PlatosKey.Reuse.resolve PlatosKey.Reuse.reuse PlatosKey.Reuse.separation PlatosKey.Reuse.sound PlatosKey.Reuse.span PlatosKey.Reuse.split_three PlatosKey.Reuse.start PlatosKey.Reuse.sum_rule PlatosKey.Reuse.superpolynomial PlatosKey.Reuse.tally PlatosKey.Reuse.uniform PlatosKey.Reuse.weaken
+$ nanoda_bin <temporary config>
+Checked 10894 declarations with no errors
+PASS  Nanoda verified all exported claims and their dependencies
+All requested checks passed.

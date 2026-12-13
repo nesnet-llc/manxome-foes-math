@@ -1,0 +1,1374 @@
+[
+  {
+    "paper": "prime-square",
+    "module": "PlatosKey",
+    "theorem": "PlatosKey.Compiler.compile",
+    "file": "PlatosKey/Compiler.lean",
+    "line": 82
+  },
+  {
+    "paper": "prime-square",
+    "module": "PlatosKey",
+    "theorem": "PlatosKey.Draw.matchingAtlas",
+    "file": "PlatosKey/Matching.lean",
+    "line": 177
+  },
+  {
+    "paper": "prime-square",
+    "module": "PlatosKey",
+    "theorem": "PlatosKey.Span.embed",
+    "file": "PlatosKey/Span.lean",
+    "line": 59
+  },
+  {
+    "paper": "prime-square",
+    "module": "PlatosKey",
+    "theorem": "PlatosKey.Span.exhaustive",
+    "file": "PlatosKey/Size.lean",
+    "line": 22
+  },
+  {
+    "paper": "prime-square",
+    "module": "PlatosKey",
+    "theorem": "PlatosKey.Span.note",
+    "file": "PlatosKey/Separation.lean",
+    "line": 81
+  },
+  {
+    "paper": "prime-square",
+    "module": "PlatosKey",
+    "theorem": "PlatosKey.Span.one_round",
+    "file": "PlatosKey/Span.lean",
+    "line": 121
+  },
+  {
+    "paper": "prime-square",
+    "module": "PlatosKey",
+    "theorem": "PlatosKey.Upper.one_round",
+    "file": "PlatosKey/Span.lean",
+    "line": 144
+  },
+  {
+    "paper": "prime-square",
+    "module": "PlatosKey",
+    "theorem": "PlatosKey.Weighted.unsat",
+    "file": "PlatosKey/Certificate.lean",
+    "line": 33
+  },
+  {
+    "paper": "prime-square",
+    "module": "PlatosKey",
+    "theorem": "PlatosKey.bans_sound",
+    "file": "PlatosKey/Transfer.lean",
+    "line": 52
+  },
+  {
+    "paper": "prime-square",
+    "module": "PlatosKey",
+    "theorem": "PlatosKey.field_barrier",
+    "file": "PlatosKey/Transfer.lean",
+    "line": 152
+  },
+  {
+    "paper": "prime-square",
+    "module": "PlatosKey",
+    "theorem": "PlatosKey.glue",
+    "file": "PlatosKey/Local.lean",
+    "line": 80
+  },
+  {
+    "paper": "prime-square",
+    "module": "PlatosKey",
+    "theorem": "PlatosKey.no_fixed_cutoff",
+    "file": "PlatosKey/Separation.lean",
+    "line": 72
+  },
+  {
+    "paper": "prime-square",
+    "module": "PlatosKey",
+    "theorem": "PlatosKey.primeSquare",
+    "file": "PlatosKey/Separation.lean",
+    "line": 36
+  },
+  {
+    "paper": "prime-square",
+    "module": "PlatosKey",
+    "theorem": "PlatosKey.size_lower_bound",
+    "file": "PlatosKey/Size.lean",
+    "line": 83
+  },
+  {
+    "paper": "prime-square",
+    "module": "PlatosKey",
+    "theorem": "PlatosKey.uniformAtlas",
+    "file": "PlatosKey/Uniform.lean",
+    "line": 53
+  },
+  {
+    "paper": "integer",
+    "module": "PlatosKey.Integer.Paper",
+    "theorem": "PlatosKey.Integer.Example.exact_degree",
+    "file": "PlatosKey/Integer/Example.lean",
+    "line": 91
+  },
+  {
+    "paper": "integer",
+    "module": "PlatosKey.Integer.Paper",
+    "theorem": "PlatosKey.Integer.Point.blocks",
+    "file": "PlatosKey/Integer/Identities.lean",
+    "line": 121
+  },
+  {
+    "paper": "integer",
+    "module": "PlatosKey.Integer.Paper",
+    "theorem": "PlatosKey.Integer.Point.zero",
+    "file": "PlatosKey/Integer/Identities.lean",
+    "line": 115
+  },
+  {
+    "paper": "integer",
+    "module": "PlatosKey.Integer.Paper",
+    "theorem": "PlatosKey.Integer.Port.piece",
+    "file": "PlatosKey/Integer/Selector.lean",
+    "line": 30
+  },
+  {
+    "paper": "integer",
+    "module": "PlatosKey.Integer.Paper",
+    "theorem": "PlatosKey.Integer.Split.nonBoolean",
+    "file": "PlatosKey/Integer/Selector.lean",
+    "line": 116
+  },
+  {
+    "paper": "integer",
+    "module": "PlatosKey.Integer.Paper",
+    "theorem": "PlatosKey.Integer.Split.residues",
+    "file": "PlatosKey/Integer/Selector.lean",
+    "line": 99
+  },
+  {
+    "paper": "integer",
+    "module": "PlatosKey.Integer.Paper",
+    "theorem": "PlatosKey.Integer.Split.unsat",
+    "file": "PlatosKey/Integer/Selector.lean",
+    "line": 88
+  },
+  {
+    "paper": "integer",
+    "module": "PlatosKey.Integer.Paper",
+    "theorem": "PlatosKey.Integer.bezout",
+    "file": "PlatosKey/Integer/Obstruction.lean",
+    "line": 17
+  },
+  {
+    "paper": "integer",
+    "module": "PlatosKey.Integer.Paper",
+    "theorem": "PlatosKey.Integer.coeff_iff",
+    "file": "PlatosKey/Integer/Identities.lean",
+    "line": 94
+  },
+  {
+    "paper": "integer",
+    "module": "PlatosKey.Integer.Paper",
+    "theorem": "PlatosKey.Integer.complete_iff",
+    "file": "PlatosKey/Integer/Algebra.lean",
+    "line": 112
+  },
+  {
+    "paper": "integer",
+    "module": "PlatosKey.Integer.Paper",
+    "theorem": "PlatosKey.Integer.construction",
+    "file": "PlatosKey/Integer/Obstruction.lean",
+    "line": 98
+  },
+  {
+    "paper": "integer",
+    "module": "PlatosKey.Integer.Paper",
+    "theorem": "PlatosKey.Integer.counts",
+    "file": "PlatosKey/Integer/Counts.lean",
+    "line": 81
+  },
+  {
+    "paper": "integer",
+    "module": "PlatosKey.Integer.Paper",
+    "theorem": "PlatosKey.Integer.degree_lower_bound",
+    "file": "PlatosKey/Integer/Main.lean",
+    "line": 35
+  },
+  {
+    "paper": "integer",
+    "module": "PlatosKey.Integer.Paper",
+    "theorem": "PlatosKey.Integer.from_local",
+    "file": "PlatosKey/Integer/Marginals.lean",
+    "line": 41
+  },
+  {
+    "paper": "integer",
+    "module": "PlatosKey.Integer.Paper",
+    "theorem": "PlatosKey.Integer.incomplete",
+    "file": "PlatosKey/Integer/Main.lean",
+    "line": 56
+  },
+  {
+    "paper": "integer",
+    "module": "PlatosKey.Integer.Paper",
+    "theorem": "PlatosKey.Integer.join_point",
+    "file": "PlatosKey/Integer/Obstruction.lean",
+    "line": 39
+  },
+  {
+    "paper": "integer",
+    "module": "PlatosKey.Integer.Paper",
+    "theorem": "PlatosKey.Integer.join_split",
+    "file": "PlatosKey/Integer/Selector.lean",
+    "line": 81
+  },
+  {
+    "paper": "integer",
+    "module": "PlatosKey.Integer.Paper",
+    "theorem": "PlatosKey.Integer.local_barrier",
+    "file": "PlatosKey/Integer/Results.lean",
+    "line": 12
+  },
+  {
+    "paper": "integer",
+    "module": "PlatosKey.Integer.Paper",
+    "theorem": "PlatosKey.Integer.local_separation",
+    "file": "PlatosKey/Integer/Results.lean",
+    "line": 20
+  },
+  {
+    "paper": "integer",
+    "module": "PlatosKey.Integer.Paper",
+    "theorem": "PlatosKey.Integer.mass_dvd",
+    "file": "PlatosKey/Integer/Counts.lean",
+    "line": 138
+  },
+  {
+    "paper": "integer",
+    "module": "PlatosKey.Integer.Paper",
+    "theorem": "PlatosKey.Integer.move",
+    "file": "PlatosKey/Integer/Counts.lean",
+    "line": 51
+  },
+  {
+    "paper": "integer",
+    "module": "PlatosKey.Integer.Paper",
+    "theorem": "PlatosKey.Integer.no_fixed_degree",
+    "file": "PlatosKey/Integer/Obstruction.lean",
+    "line": 111
+  },
+  {
+    "paper": "integer",
+    "module": "PlatosKey.Integer.Paper",
+    "theorem": "PlatosKey.Integer.point_iff_local",
+    "file": "PlatosKey/Integer/Marginals.lean",
+    "line": 194
+  },
+  {
+    "paper": "integer",
+    "module": "PlatosKey.Integer.Paper",
+    "theorem": "PlatosKey.Integer.represent",
+    "file": "PlatosKey/Integer/Marginals.lean",
+    "line": 78
+  },
+  {
+    "paper": "integer",
+    "module": "PlatosKey.Integer.Paper",
+    "theorem": "PlatosKey.Integer.row_word",
+    "file": "PlatosKey/Integer/Rows.lean",
+    "line": 90
+  },
+  {
+    "paper": "integer",
+    "module": "PlatosKey.Integer.Paper",
+    "theorem": "PlatosKey.Integer.separation",
+    "file": "PlatosKey/Integer/Main.lean",
+    "line": 19
+  },
+  {
+    "paper": "integer",
+    "module": "PlatosKey.Integer.Paper",
+    "theorem": "PlatosKey.Integer.side",
+    "file": "PlatosKey/Integer/Obstruction.lean",
+    "line": 54
+  },
+  {
+    "paper": "integer",
+    "module": "PlatosKey.Integer.Paper",
+    "theorem": "PlatosKey.Integer.sound",
+    "file": "PlatosKey/Integer/Identities.lean",
+    "line": 125
+  },
+  {
+    "paper": "integer",
+    "module": "PlatosKey.Integer.Paper",
+    "theorem": "PlatosKey.Integer.to_local",
+    "file": "PlatosKey/Integer/Marginals.lean",
+    "line": 182
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.Bad.localize",
+    "file": "PlatosKey/Reuse/Project.lean",
+    "line": 85
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.Bad.map",
+    "file": "PlatosKey/Reuse/Invariant.lean",
+    "line": 45
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.Bad.product",
+    "file": "PlatosKey/Reuse/Project.lean",
+    "line": 97
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.Bad.shrink",
+    "file": "PlatosKey/Reuse/Project.lean",
+    "line": 81
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.Example.branch",
+    "file": "PlatosKey/Reuse/Example.lean",
+    "line": 45
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.Example.first",
+    "file": "PlatosKey/Reuse/Example.lean",
+    "line": 27
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.Example.shared",
+    "file": "PlatosKey/Reuse/Example.lean",
+    "line": 69
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.Legal.sub",
+    "file": "PlatosKey/Reuse/Local.lean",
+    "line": 53
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.Lower.sub",
+    "file": "PlatosKey/Reuse/Local.lean",
+    "line": 75
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.Miss.diff_eq",
+    "file": "PlatosKey/Reuse/Local.lean",
+    "line": 138
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.Miss.sub",
+    "file": "PlatosKey/Reuse/Local.lean",
+    "line": 65
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.Null.add",
+    "file": "PlatosKey/Reuse/Local.lean",
+    "line": 49
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.On.add",
+    "file": "PlatosKey/Reuse/Local.lean",
+    "line": 45
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.On.up",
+    "file": "PlatosKey/Reuse/Local.lean",
+    "line": 42
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.PHP.impossible",
+    "file": "PlatosKey/Reuse/PHP.lean",
+    "line": 106
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.PHP.instance_exists",
+    "file": "PlatosKey/Reuse/PHP.lean",
+    "line": 139
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.PHP.legal_rule",
+    "file": "PlatosKey/Reuse/PHP.lean",
+    "line": 92
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.PHP.local_rule",
+    "file": "PlatosKey/Reuse/PHP.lean",
+    "line": 79
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.PHP.num_bits",
+    "file": "PlatosKey/Reuse/PHP.lean",
+    "line": 133
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.PHP.num_tests",
+    "file": "PlatosKey/Reuse/PHP.lean",
+    "line": 136
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.Pieces.map",
+    "file": "PlatosKey/Reuse/Local.lean",
+    "line": 58
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.View.local",
+    "file": "PlatosKey/Reuse/Invariant.lean",
+    "line": 24
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.View.low",
+    "file": "PlatosKey/Reuse/Invariant.lean",
+    "line": 29
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.bottleneck",
+    "file": "PlatosKey/Reuse/Core.lean",
+    "line": 104
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.canonical_hit",
+    "file": "PlatosKey/Reuse/Canonical.lean",
+    "line": 22
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.compile",
+    "file": "PlatosKey/Reuse/PHP.lean",
+    "line": 17
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.complete",
+    "file": "PlatosKey/Reuse/System.lean",
+    "line": 105
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.core_step",
+    "file": "PlatosKey/Reuse/Core.lean",
+    "line": 38
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.count",
+    "file": "PlatosKey/Reuse/Count.lean",
+    "line": 84
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.cubic",
+    "file": "PlatosKey/Reuse/Main.lean",
+    "line": 21
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.diff_absent",
+    "file": "PlatosKey/Reuse/Local.lean",
+    "line": 122
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.diff_add",
+    "file": "PlatosKey/Reuse/Local.lean",
+    "line": 102
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.diff_zero",
+    "file": "PlatosKey/Reuse/Local.lean",
+    "line": 114
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.direct",
+    "file": "PlatosKey/Reuse/Bridge.lean",
+    "line": 76
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.drop",
+    "file": "PlatosKey/Reuse/Restore.lean",
+    "line": 129
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.exponential",
+    "file": "PlatosKey/Reuse/Count.lean",
+    "line": 129
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.extend",
+    "file": "PlatosKey/Reuse/Restore.lean",
+    "line": 16
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.family",
+    "file": "PlatosKey/Reuse/Main.lean",
+    "line": 38
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.fixed",
+    "file": "PlatosKey/Reuse/Local.lean",
+    "line": 89
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.gather",
+    "file": "PlatosKey/Reuse/Project.lean",
+    "line": 20
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.growth",
+    "file": "PlatosKey/Reuse/Main.lean",
+    "line": 52
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.incidence",
+    "file": "PlatosKey/Reuse/Count.lean",
+    "line": 21
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.invariant",
+    "file": "PlatosKey/Reuse/Invariant.lean",
+    "line": 59
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.killed_core",
+    "file": "PlatosKey/Reuse/Core.lean",
+    "line": 32
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.learn_bit",
+    "file": "PlatosKey/Reuse/Bridge.lean",
+    "line": 84
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.legal_fix",
+    "file": "PlatosKey/Reuse/Local.lean",
+    "line": 150
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.liftSlice",
+    "file": "PlatosKey/Reuse/Restore.lean",
+    "line": 54
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.no_learn",
+    "file": "PlatosKey/Reuse/Invariant.lean",
+    "line": 78
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.no_polynomial",
+    "file": "PlatosKey/Reuse/Main.lean",
+    "line": 84
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.no_shared_polynomial",
+    "file": "PlatosKey/Reuse/Canonical.lean",
+    "line": 74
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.normalize",
+    "file": "PlatosKey/Reuse/Canonical.lean",
+    "line": 26
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.normalized",
+    "file": "PlatosKey/Reuse/Canonical.lean",
+    "line": 39
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.peel",
+    "file": "PlatosKey/Reuse/Restore.lean",
+    "line": 82
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.present",
+    "file": "PlatosKey/Reuse/Bridge.lean",
+    "line": 72
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.private_drop",
+    "file": "PlatosKey/Reuse/Local.lean",
+    "line": 167
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.project",
+    "file": "PlatosKey/Reuse/Project.lean",
+    "line": 35
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.resolve",
+    "file": "PlatosKey/Reuse/System.lean",
+    "line": 90
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.reuse",
+    "file": "PlatosKey/Reuse/Bridge.lean",
+    "line": 18
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.separation",
+    "file": "PlatosKey/Reuse/Bridge.lean",
+    "line": 113
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.sound",
+    "file": "PlatosKey/Reuse/System.lean",
+    "line": 59
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.span",
+    "file": "PlatosKey/Reuse/Bridge.lean",
+    "line": 41
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.split_three",
+    "file": "PlatosKey/Reuse/Bridge.lean",
+    "line": 101
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.start",
+    "file": "PlatosKey/Reuse/Restore.lean",
+    "line": 44
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.sum_rule",
+    "file": "PlatosKey/Reuse/Bridge.lean",
+    "line": 28
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.superpolynomial",
+    "file": "PlatosKey/Reuse/Main.lean",
+    "line": 76
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.tally",
+    "file": "PlatosKey/Reuse/Count.lean",
+    "line": 17
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.uniform",
+    "file": "PlatosKey/Reuse/Canonical.lean",
+    "line": 52
+  },
+  {
+    "paper": "reuse",
+    "module": "PlatosKey.Reuse.Paper",
+    "theorem": "PlatosKey.Reuse.weaken",
+    "file": "PlatosKey/Reuse/System.lean",
+    "line": 85
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.Bank.all",
+    "file": "PlatosKey/Unique/Bank.lean",
+    "line": 38
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.Bank.and",
+    "file": "PlatosKey/Unique/Bank.lean",
+    "line": 23
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.Bank.up",
+    "file": "PlatosKey/Unique/Bank.lean",
+    "line": 34
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.Closed.union",
+    "file": "PlatosKey/Unique/Graph.lean",
+    "line": 29
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.Covers.sub",
+    "file": "PlatosKey/Unique/Graph.lean",
+    "line": 93
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.Error.constant",
+    "file": "PlatosKey/Unique/Algebra.lean",
+    "line": 97
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.Error.linear",
+    "file": "PlatosKey/Unique/Algebra.lean",
+    "line": 71
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.Error.localize",
+    "file": "PlatosKey/Unique/Project.lean",
+    "line": 112
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.Error.support",
+    "file": "PlatosKey/Unique/Algebra.lean",
+    "line": 90
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.Error.times",
+    "file": "PlatosKey/Unique/Algebra.lean",
+    "line": 62
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.Error.widen",
+    "file": "PlatosKey/Unique/Algebra.lean",
+    "line": 56
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.LocalMap.joint",
+    "file": "PlatosKey/Unique/Algebra.lean",
+    "line": 20
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.LocalMap.low",
+    "file": "PlatosKey/Unique/Algebra.lean",
+    "line": 28
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.Net.blank",
+    "file": "PlatosKey/Unique/Net.lean",
+    "line": 50
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.Net.compile",
+    "file": "PlatosKey/Unique/Compile.lean",
+    "line": 18
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.Net.inLabels",
+    "file": "PlatosKey/Unique/Net.lean",
+    "line": 56
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.Net.inShared",
+    "file": "PlatosKey/Unique/Net.lean",
+    "line": 68
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.Net.only",
+    "file": "PlatosKey/Unique/Only.lean",
+    "line": 19
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.Net.plant",
+    "file": "PlatosKey/Unique/Only.lean",
+    "line": 16
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.Net.read",
+    "file": "PlatosKey/Unique/Net.lean",
+    "line": 47
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.Net.size",
+    "file": "PlatosKey/Unique/Scale.lean",
+    "line": 41
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.Net.total",
+    "file": "PlatosKey/Unique/Net.lean",
+    "line": 82
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.Space.pull",
+    "file": "PlatosKey/Unique/Project.lean",
+    "line": 37
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.Space.sub",
+    "file": "PlatosKey/Unique/Project.lean",
+    "line": 28
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.Waste.space",
+    "file": "PlatosKey/Unique/Project.lean",
+    "line": 68
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.all_lengths",
+    "file": "PlatosKey/Unique/Lengths.lean",
+    "line": 37
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.any_step",
+    "file": "PlatosKey/Unique/Gate.lean",
+    "line": 59
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.atom",
+    "file": "PlatosKey/Unique/Bank.lean",
+    "line": 79
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.boundary",
+    "file": "PlatosKey/Unique/Graph.lean",
+    "line": 34
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.certified",
+    "file": "PlatosKey/Unique/Calculus.lean",
+    "line": 122
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.charts_card",
+    "file": "PlatosKey/Unique/Support.lean",
+    "line": 31
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.choose_bound",
+    "file": "PlatosKey/Unique/Bounds.lean",
+    "line": 39
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.closure",
+    "file": "PlatosKey/Unique/Graph.lean",
+    "line": 73
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.code_add",
+    "file": "PlatosKey/Unique/Code.lean",
+    "line": 43
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.code_size",
+    "file": "PlatosKey/Unique/Code.lean",
+    "line": 46
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.completions",
+    "file": "PlatosKey/Unique/Lengths.lean",
+    "line": 21
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.compress",
+    "file": "PlatosKey/Unique/Compress.lean",
+    "line": 45
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.covering",
+    "file": "PlatosKey/Unique/Support.lean",
+    "line": 64
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.difference",
+    "file": "PlatosKey/Unique/Code.lean",
+    "line": 36
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.digit_unpack",
+    "file": "PlatosKey/Unique/Code.lean",
+    "line": 19
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.dimension",
+    "file": "PlatosKey/Unique/Eigen.lean",
+    "line": 54
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.distance",
+    "file": "PlatosKey/Unique/Code.lean",
+    "line": 66
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.eigen_independent",
+    "file": "PlatosKey/Unique/Eigen.lean",
+    "line": 16
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.entropy",
+    "file": "PlatosKey/Unique/Scale.lean",
+    "line": 15
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.exact_signal",
+    "file": "PlatosKey/Unique/Full.lean",
+    "line": 66
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.fac",
+    "file": "PlatosKey/Unique/Bounds.lean",
+    "line": 13
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.family",
+    "file": "PlatosKey/Unique/Family.lean",
+    "line": 30
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.full",
+    "file": "PlatosKey/Unique/Full.lean",
+    "line": 16
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.functional",
+    "file": "PlatosKey/Unique/Support.lean",
+    "line": 119
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.gates",
+    "file": "PlatosKey/Unique/Gate.lean",
+    "line": 17
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.geometric",
+    "file": "PlatosKey/Unique/Bounds.lean",
+    "line": 75
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.impossible",
+    "file": "PlatosKey/Unique/Compress.lean",
+    "line": 84
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.incidences",
+    "file": "PlatosKey/Unique/Split.lean",
+    "line": 15
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.integrate",
+    "file": "PlatosKey/Unique/Readout.lean",
+    "line": 27
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.invariant",
+    "file": "PlatosKey/Unique/Calculus.lean",
+    "line": 52
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.kernels",
+    "file": "PlatosKey/Unique/Readout.lean",
+    "line": 48
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.leak_bound",
+    "file": "PlatosKey/Unique/Sample.lean",
+    "line": 39
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.low_guard",
+    "file": "PlatosKey/Unique/Calculus.lean",
+    "line": 35
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.low_span",
+    "file": "PlatosKey/Unique/Support.lean",
+    "line": 40
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.many",
+    "file": "PlatosKey/Unique/Scale.lean",
+    "line": 26
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.mass",
+    "file": "PlatosKey/Unique/Sample.lean",
+    "line": 21
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.mem_code",
+    "file": "PlatosKey/Unique/Code.lean",
+    "line": 29
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.no_eigen_readout",
+    "file": "PlatosKey/Unique/Paper.lean",
+    "line": 55
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.obtain_graph",
+    "file": "PlatosKey/Unique/Split.lean",
+    "line": 93
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.odd_step",
+    "file": "PlatosKey/Unique/Gate.lean",
+    "line": 66
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.peel",
+    "file": "PlatosKey/Unique/Graph.lean",
+    "line": 98
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.project",
+    "file": "PlatosKey/Unique/Project.lean",
+    "line": 73
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.rank_limit",
+    "file": "PlatosKey/Unique/Compress.lean",
+    "line": 68
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.reduce_signal",
+    "file": "PlatosKey/Unique/Compress.lean",
+    "line": 20
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.sample_exists",
+    "file": "PlatosKey/Unique/Sample.lean",
+    "line": 54
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.scope",
+    "file": "PlatosKey/Unique/Calculus.lean",
+    "line": 23
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.separate",
+    "file": "PlatosKey/Unique/Project.lean",
+    "line": 54
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.separates",
+    "file": "PlatosKey/Unique/Full.lean",
+    "line": 58
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.signals",
+    "file": "PlatosKey/Unique/Family.lean",
+    "line": 21
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.split_graph",
+    "file": "PlatosKey/Unique/Split.lean",
+    "line": 34
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.tail",
+    "file": "PlatosKey/Unique/Bounds.lean",
+    "line": 49
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.times",
+    "file": "PlatosKey/Unique/Algebra.lean",
+    "line": 38
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.tiny",
+    "file": "PlatosKey/Unique/Bank.lean",
+    "line": 50
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.triple",
+    "file": "PlatosKey/Unique/Bank.lean",
+    "line": 83
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.unique_readouts",
+    "file": "PlatosKey/Unique/Paper.lean",
+    "line": 18
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.unpack_digit",
+    "file": "PlatosKey/Unique/Code.lean",
+    "line": 18
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.valid",
+    "file": "PlatosKey/Unique/Calculus.lean",
+    "line": 93
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.xor_eq",
+    "file": "PlatosKey/Unique/Code.lean",
+    "line": 20
+  },
+  {
+    "paper": "unique",
+    "module": "PlatosKey.Unique.Paper",
+    "theorem": "PlatosKey.Unique.zero_code",
+    "file": "PlatosKey/Unique/Code.lean",
+    "line": 31
+  }
+]

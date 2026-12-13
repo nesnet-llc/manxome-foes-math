@@ -1,0 +1,7 @@
+/.lake/
+__pycache__/
+*.pyc
+.venv/
+*.zip
+/dist/
+/verification/all.txt

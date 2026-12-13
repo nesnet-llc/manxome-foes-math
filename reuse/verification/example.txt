@@ -1,0 +1,5 @@
+PASS  8 strict clauses, 16 words, no model
+PASS  shared node 8 used by nodes 9 and 10, root 11 uses both
+PASS  4 learned clauses, branch moduli 3 and 6, total degree 2
+PASS  1 hole, 2 pigeons, 8 bits, 20 strict clauses, 256 words, no model, all local injections checked
+PASS  2 holes, 3 pigeons, 17 bits, 42 strict clauses, 131072 words, no model, all local injections checked

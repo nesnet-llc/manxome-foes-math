@@ -1,0 +1,10 @@
+Physical order: z0 z1 e0 e1 a0 b0 a1 b1 p q r s
+12 variables, 46 distinct strict clauses
+Checked 4096 assignments against gates and semantics
+Unique model: 000000000000
+Shared  Hole label  Edges  Failed tests (zero-based)
+00      0           00     []
+00      1           00     []
+11      0           10     [5]
+11      1           01     [3]
+The example illustrates the encoding only. It lacks the required expansion.

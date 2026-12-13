@@ -1,0 +1,159 @@
+mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+$ lean --version
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+$ lake exe cache get Mathlib.Algebra.BigOperators.Field Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Algebra.Field.ZMod Mathlib.Data.Fintype.BigOperators Mathlib.Data.Fintype.Pi Mathlib.Data.Fintype.Powerset Mathlib.Data.Fintype.Sum Mathlib.Data.Nat.Choose.Lucas Mathlib.Data.Nat.Log Mathlib.Data.Nat.Prime.Infinite Mathlib.Data.ZMod.Basic Mathlib.GroupTheory.Coset.Card Mathlib.Tactic.Ring
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 1613 file(s)
+$ lake build PlatosKey.Integer.Paper
+✔ [1250/1251] Built PlatosKey.Integer.Example (6.6s)
+✔ [1251/1251] Built PlatosKey.Integer.Paper (7.4s)
+Build completed successfully (1251 jobs).
+$ lake env lean integer/Audit.lean
+structure PlatosKey.Clause (V : Type) : Type
+number of parameters: 1
+fields:
+  PlatosKey.Clause.vars : Finset V
+  PlatosKey.Clause.three : self.vars.card = 3
+  PlatosKey.Clause.pattern : PlatosKey.Word V
+constructor:
+  PlatosKey.Clause.mk {V : Type} (vars : Finset V) (three : vars.card = 3) (pattern : PlatosKey.Word V) :
+    PlatosKey.Clause V
+def PlatosKey.Clause.fails : {V : Type} → PlatosKey.Clause V → PlatosKey.Word V → Prop :=
+fun {V} c x => PlatosKey.Agree id c.vars x c.pattern
+def PlatosKey.Satisfiable : {V : Type} → Finset (PlatosKey.Clause V) → Prop :=
+fun {V} Φ => ∃ x, ∀ c ∈ Φ, ¬c.fails x
+def PlatosKey.Integer.mon : {V : Type} → (R : Type) → [CommRing R] → PlatosKey.Word V → PlatosKey.Integer.Table V R :=
+fun {V} R [CommRing R] w s => if ∀ v ∈ s, w v = true then 1 else 0
+def PlatosKey.Integer.momentRow : {V R : Type} →
+  [CommRing R] → PlatosKey.Clause V → Finset V → PlatosKey.Integer.Table V R → R :=
+fun {V R} [CommRing R] c s y =>
+  ∑ t ∈ (PlatosKey.Integer.neg c.vars c.pattern).powerset,
+    (-1) ^ t.card * y (s ∪ (PlatosKey.Integer.pos c.vars c.pattern ∪ t))
+def PlatosKey.Integer.Point : {V : Type} → Finset (PlatosKey.Clause V) → ℕ → PlatosKey.Integer.Table V ℤ → Prop :=
+fun {V} Φ d y => y ∅ = 1 ∧ ∀ c ∈ Φ, ∀ (s : Finset V), s.card ≤ d → PlatosKey.Integer.momentRow c s y = 0
+def PlatosKey.Integer.bounded : {V R : Type} →
+  [CommRing R] → Finset (PlatosKey.Clause V) → ℕ → PlatosKey.Integer.Weights V R → Prop :=
+fun {V R} [CommRing R] Φ d a => ∀ c ∈ Φ, ∀ (s : Finset V), d < s.card → a c s = 0
+def PlatosKey.Integer.combine : {V R : Type} →
+  [Fintype V] →
+    [CommRing R] → Finset (PlatosKey.Clause V) → PlatosKey.Integer.Weights V R → PlatosKey.Integer.Table V R → R :=
+fun {V R} [Fintype V] [CommRing R] Φ a y => ∑ c ∈ Φ, ∑ s, a c s * PlatosKey.Integer.momentRow c s y
+def PlatosKey.Integer.Coeff : {V R : Type} → [Fintype V] → [CommRing R] → Finset (PlatosKey.Clause V) → ℕ → R → Prop :=
+fun {V R} [Fintype V] [CommRing R] Φ d b =>
+  ∃ a, PlatosKey.Integer.bounded Φ d a ∧ ∀ (y : PlatosKey.Integer.Table V R), PlatosKey.Integer.combine Φ a y = b * y ∅
+def PlatosKey.Integer.Refutation : {V : Type} → [Fintype V] → Finset (PlatosKey.Clause V) → ℕ → Prop :=
+fun {V} [Fintype V] Φ d => ∃ q, 2 ≤ q ∧ ∃ b, b ≠ 0 ∧ PlatosKey.Integer.Coeff Φ d b
+def PlatosKey.Integer.Span : {V R : Type} →
+  [Fintype V] → [CommRing R] → Finset (PlatosKey.Clause V) → ℕ → (PlatosKey.Word V → R) → Prop :=
+fun {V R} [Fintype V] [CommRing R] Φ d f =>
+  ∃ a,
+    PlatosKey.Integer.bounded Φ d a ∧
+      ∀ (w : PlatosKey.Word V), PlatosKey.Integer.combine Φ a (PlatosKey.Integer.mon R w) = f w
+def PlatosKey.Integer.Split : {V : Type} → [Fintype V] → Finset (PlatosKey.Clause V) → V → Prop :=
+fun {V} [Fintype V] Φ v =>
+  (PlatosKey.Integer.Span Φ 2 fun w => PlatosKey.Integer.flag (ZMod 2) false (w v)) ∧
+    PlatosKey.Integer.Span Φ 2 fun w => PlatosKey.Integer.flag (ZMod 3) true (w v)
+def PlatosKey.Integer.size : {V : Type} → [Fintype V] → Finset (PlatosKey.Clause V) → ℕ :=
+fun {V} [Fintype V] Φ => Fintype.card V + Φ.card
+def PlatosKey.Integer.LocalTables : {V : Type} → [Fintype V] → Finset (PlatosKey.Clause V) → ℕ → Prop :=
+fun {V} [Fintype V] Φ k =>
+  ∃ L,
+    (∀ (u : Finset V), u.card ≤ k → ∑ w, L u w = 1) ∧
+      (∀ (u : Finset V),
+          u.card ≤ k →
+            ∀ t ⊆ u, ∀ (f : PlatosKey.Word V → ℤ), PlatosKey.Reads id t f → ∑ w, L u w * f w = ∑ w, L t w * f w) ∧
+        ∀ (u : Finset V), u.card ≤ k → ∀ c ∈ Φ, c.vars ⊆ u → ∀ (w : PlatosKey.Word V), c.fails w → L u w = 0
+PlatosKey.Integer.combine_word {V R : Type} [Fintype V] [CommRing R] {Φ : Finset (PlatosKey.Clause V)}
+  (a : PlatosKey.Integer.Weights V R) (w : PlatosKey.Word V) :
+  PlatosKey.Integer.combine Φ a (PlatosKey.Integer.mon R w) =
+    ∑ c ∈ Φ, ∑ s, a c s * (PlatosKey.Integer.mon R w s * PlatosKey.failVal R c w)
+PlatosKey.Integer.coeff_iff {V R : Type} [Fintype V] [CommRing R] {Φ : Finset (PlatosKey.Clause V)} {d : ℕ} {b : R} :
+  PlatosKey.Integer.Coeff Φ d b ↔ PlatosKey.Integer.Span Φ d fun x => b
+PlatosKey.Integer.Point.zero {V R : Type} [Fintype V] [CommRing R] {Φ : Finset (PlatosKey.Clause V)} {d : ℕ} {b : R}
+  {y : PlatosKey.Integer.Table V ℤ} (hy : PlatosKey.Integer.Point Φ d y) (h : PlatosKey.Integer.Coeff Φ d b) : b = 0
+PlatosKey.Integer.no_fixed_degree (d : ℕ) :
+  ∃ V x Φ,
+    ¬PlatosKey.Satisfiable Φ ∧
+      PlatosKey.Integer.size Φ ≤ 10560 * (d + 6) ^ 2 + 1 ∧
+        (∃ y, PlatosKey.Integer.Point Φ d y) ∧ ¬PlatosKey.Integer.Refutation Φ d
+PlatosKey.Integer.incomplete :
+  ¬∃ d,
+      ∀ (V : Type) [inst : Fintype V] (Φ : Finset (PlatosKey.Clause V)),
+        ¬PlatosKey.Satisfiable Φ → PlatosKey.Integer.Refutation Φ d
+PlatosKey.Integer.Split.residues {V : Type} [Fintype V] {Φ : Finset (PlatosKey.Clause V)} {v : V} {d : ℕ}
+  {y : PlatosKey.Integer.Table V ℤ} (h : PlatosKey.Integer.Split Φ v) (p : PlatosKey.Integer.Point Φ d y) (hd : 2 ≤ d) :
+  ↑(y {v}) = 1 ∧ ↑(y {v}) = 0
+PlatosKey.Integer.separation (d : ℕ) :
+  ∃ V x Φ v,
+    ¬PlatosKey.Satisfiable Φ ∧
+      PlatosKey.Integer.size Φ ≤ 10560 * (d + 6) ^ 2 + 1 ∧
+        (∃ y, PlatosKey.Integer.Point Φ d y) ∧
+          ¬PlatosKey.Integer.Refutation Φ d ∧
+            (∀ (R : Type) [inst : CommRing R] (b : R), PlatosKey.Integer.Coeff Φ d b → b = 0) ∧
+              PlatosKey.Integer.Split Φ v ∧
+                (∀ k ≥ 2, ∀ (y : PlatosKey.Integer.Table V ℤ), PlatosKey.Integer.Point Φ k y → y {v} ≠ 0 ∧ y {v} ≠ 1) ∧
+                  PlatosKey.Integer.Refutation Φ (Fintype.card V - 3)
+PlatosKey.Integer.degree_lower_bound (threshold : ℕ) :
+  ∃ V x Φ v,
+    threshold < PlatosKey.Integer.size Φ ∧
+      ¬PlatosKey.Satisfiable Φ ∧
+        PlatosKey.Integer.Split Φ v ∧
+          (∃ y, PlatosKey.Integer.Point Φ (threshold + 4) y) ∧
+            (∀ (r : ℕ), PlatosKey.Integer.Refutation Φ r → PlatosKey.Integer.size Φ ≤ 42241 * r ^ 2) ∧
+              PlatosKey.Integer.Refutation Φ (Fintype.card V - 3)
+PlatosKey.Integer.complete_iff {V : Type} [Fintype V] {Φ : Finset (PlatosKey.Clause V)} :
+  PlatosKey.Integer.Refutation Φ (Fintype.card V - 3) ↔ ¬PlatosKey.Satisfiable Φ
+PlatosKey.Integer.point_iff_local {V : Type} [Fintype V] {Φ : Finset (PlatosKey.Clause V)} {d : ℕ} :
+  (∃ y, PlatosKey.Integer.Point Φ d y) ↔ PlatosKey.Integer.LocalTables Φ (d + 3)
+PlatosKey.Integer.local_barrier {V : Type} [Fintype V] {Φ : Finset (PlatosKey.Clause V)} {d : ℕ}
+  (h : PlatosKey.Integer.LocalTables Φ (d + 3)) {R : Type} [CommRing R] {b : R} (cert : PlatosKey.Integer.Coeff Φ d b) :
+  b = 0
+PlatosKey.Integer.local_separation (d : ℕ) :
+  ∃ V x Φ v,
+    PlatosKey.Integer.size Φ ≤ 10560 * (d + 6) ^ 2 + 1 ∧
+      ¬PlatosKey.Satisfiable Φ ∧
+        PlatosKey.Integer.LocalTables Φ (d + 3) ∧ ¬PlatosKey.Integer.Refutation Φ d ∧ PlatosKey.Integer.Split Φ v
+PlatosKey.Integer.Example.exact_degree :
+  ¬PlatosKey.Satisfiable PlatosKey.Integer.Example.formula ∧
+    ¬PlatosKey.Integer.Refutation PlatosKey.Integer.Example.formula 0 ∧
+      PlatosKey.Integer.Refutation PlatosKey.Integer.Example.formula 1
+'PlatosKey.Integer.row_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Integer.coeff_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Integer.Point.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Integer.Point.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Integer.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Integer.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Integer.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Integer.mass_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Integer.bezout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Integer.join_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Integer.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Integer.construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Integer.no_fixed_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Integer.complete_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Integer.Port.piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Integer.join_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Integer.Split.unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Integer.Split.residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Integer.Split.nonBoolean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Integer.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Integer.degree_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Integer.incomplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Integer.from_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Integer.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Integer.to_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Integer.point_iff_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Integer.local_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Integer.local_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Integer.Example.exact_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  29 declarations audited
+$ lake env leanchecker --fresh -v PlatosKey.Integer.Paper
+replaying PlatosKey.Integer.Paper with --fresh
+PASS  Lean kernel replay from empty environment
+$ lake env leanexport PlatosKey.Integer.Paper -- PlatosKey.Integer.Example.exact_degree PlatosKey.Integer.Point.blocks PlatosKey.Integer.Point.zero PlatosKey.Integer.Port.piece PlatosKey.Integer.Split.nonBoolean PlatosKey.Integer.Split.residues PlatosKey.Integer.Split.unsat PlatosKey.Integer.bezout PlatosKey.Integer.coeff_iff PlatosKey.Integer.complete_iff PlatosKey.Integer.construction PlatosKey.Integer.counts PlatosKey.Integer.degree_lower_bound PlatosKey.Integer.from_local PlatosKey.Integer.incomplete PlatosKey.Integer.join_point PlatosKey.Integer.join_split PlatosKey.Integer.local_barrier PlatosKey.Integer.local_separation PlatosKey.Integer.mass_dvd PlatosKey.Integer.move PlatosKey.Integer.no_fixed_degree PlatosKey.Integer.point_iff_local PlatosKey.Integer.represent PlatosKey.Integer.row_word PlatosKey.Integer.separation PlatosKey.Integer.side PlatosKey.Integer.sound PlatosKey.Integer.to_local
+$ nanoda_bin <temporary config>
+Checked 10296 declarations with no errors
+PASS  Nanoda verified all exported claims and their dependencies
+All requested checks passed.

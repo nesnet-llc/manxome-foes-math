@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: "Cite the paper you use and this version of its Lean formalization. Paper references appear below."
+type: software
+title: "Manxome Foes Math — Formal results in algebraic proof complexity"
+authors:
+  - given-names: Chris
+    family-names: Christensen
+version: 1.0.0
+date-released: "2026-12-13"
+repository-code: "https://github.com/nesnet-llc/manxome-foes-math"
+url: "https://github.com/nesnet-llc/manxome-foes-math/releases/tag/v1.0.0"
+abstract: "Four Lean 4 studies of strict 3-SAT covering prime-square separation, integer certificates, modular clause learning, and certified readouts on instances with a unique solution."
+license: MIT
+keywords:
+  - Lean 4
+  - proof complexity
+  - Boolean satisfiability
+  - algebraic proof systems
+references:
+  - type: report
+    authors:
+      - given-names: Chris
+        family-names: Christensen
+    title: "Prime-square certificates and the limits of local field reasoning"
+    year: 2026
+    license: CC-BY-4.0
+    url: "https://github.com/nesnet-llc/manxome-foes-math/releases/download/v1.0.0/PrimeSquare.pdf"
+  - type: report
+    authors:
+      - given-names: Chris
+        family-names: Christensen
+    title: "Degree limits of integer certificates for strict 3-SAT"
+    year: 2026
+    license: CC-BY-4.0
+    url: "https://github.com/nesnet-llc/manxome-foes-math/releases/download/v1.0.0/IntegerCertificates.pdf"
+  - type: report
+    authors:
+      - given-names: Chris
+        family-names: Christensen
+    title: "A size lower bound for clause learning with modular deductions"
+    year: 2026
+    license: CC-BY-4.0
+    url: "https://github.com/nesnet-llc/manxome-foes-math/releases/download/v1.0.0/ModularReuse.pdf"
+  - type: report
+    authors:
+      - given-names: Chris
+        family-names: Christensen
+    title: "Exponential limits on certified readouts for unique strict 3-SAT"
+    year: 2026
+    license: CC-BY-4.0
+    url: "https://github.com/nesnet-llc/manxome-foes-math/releases/download/v1.0.0/UniqueReadouts.pdf"

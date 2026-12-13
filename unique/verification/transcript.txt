@@ -1,0 +1,337 @@
+mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+$ lean --version
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+$ lake build PlatosKey.Unique.Paper
+✔ [1771/1772] Built PlatosKey.Unique.Compress (7.2s)
+✔ [1772/1772] Built PlatosKey.Unique.Paper (7.0s)
+Build completed successfully (1772 jobs).
+$ lake env lean unique/Audit.lean
+structure PlatosKey.Clause (V : Type) : Type
+number of parameters: 1
+fields:
+  PlatosKey.Clause.vars : Finset V
+  PlatosKey.Clause.three : self.vars.card = 3
+  PlatosKey.Clause.pattern : PlatosKey.Word V
+constructor:
+  PlatosKey.Clause.mk {V : Type} (vars : Finset V) (three : vars.card = 3) (pattern : PlatosKey.Word V) :
+    PlatosKey.Clause V
+def PlatosKey.Clause.fails : {V : Type} → PlatosKey.Clause V → PlatosKey.Word V → Prop :=
+fun {V} c x => PlatosKey.Agree id c.vars x c.pattern
+def PlatosKey.Reuse.On : {P H R : Type} → Finset P → ((P → H) → R) → Prop :=
+fun {P H R} s f => ∀ (x y : P → H), (∀ i ∈ s, x i = y i) → f x = f y
+inductive PlatosKey.Reuse.Pieces : {P H R : Type} →
+  [CommRing R] → (Finset P → ((P → H) → R) → Prop) → ((P → H) → R) → Prop
+number of parameters: 5
+constructors:
+PlatosKey.Reuse.Pieces.zero : ∀ {P H R : Type} [inst : CommRing R] {A : Finset P → ((P → H) → R) → Prop},
+  PlatosKey.Reuse.Pieces A 0
+PlatosKey.Reuse.Pieces.one : ∀ {P H R : Type} [inst : CommRing R] {A : Finset P → ((P → H) → R) → Prop} {s : Finset P}
+  {f : (P → H) → R}, PlatosKey.Reuse.On s f → A s f → PlatosKey.Reuse.Pieces A f
+PlatosKey.Reuse.Pieces.plus : ∀ {P H R : Type} [inst : CommRing R] {A : Finset P → ((P → H) → R) → Prop}
+  {f g : (P → H) → R}, PlatosKey.Reuse.Pieces A f → PlatosKey.Reuse.Pieces A g → PlatosKey.Reuse.Pieces A (f + g)
+def PlatosKey.Reuse.Low : {P H R : Type} → [CommRing R] → ℕ → ((P → H) → R) → Prop :=
+fun {P H R} [CommRing R] d f => PlatosKey.Reuse.Pieces (fun s x => s.card ≤ d) f
+structure PlatosKey.Reuse.Block (V : Type) : Type
+number of parameters: 1
+fields:
+  PlatosKey.Reuse.Block.vars : Finset V
+  PlatosKey.Reuse.Block.pat : PlatosKey.Word V
+constructor:
+  PlatosKey.Reuse.Block.mk {V : Type} (vars : Finset V) (pat : PlatosKey.Word V) : PlatosKey.Reuse.Block V
+def PlatosKey.Reuse.Block.hit : {V : Type} → PlatosKey.Reuse.Block V → PlatosKey.Word V → Prop :=
+fun {V} c x => ∀ v ∈ c.vars, x v = c.pat v
+def PlatosKey.Reuse.Known : {V : Type} →
+  Finset (PlatosKey.Clause V) → Finset (PlatosKey.Reuse.Block V) → PlatosKey.Reuse.Block V → Prop :=
+fun {V} Φ B c => (∃ a ∈ Φ, PlatosKey.Reuse.input a = c) ∨ c ∈ B
+inductive PlatosKey.Reuse.Derive : {V : Type} →
+  Finset (PlatosKey.Clause V) →
+    Finset (PlatosKey.Reuse.Block V) →
+      PlatosKey.Reuse.Block V → ℕ → {R : Type} → [CommRing R] → (PlatosKey.Word V → R) → Prop
+number of parameters: 5
+constructors:
+PlatosKey.Reuse.Derive.seed : ∀ {V : Type} {Φ : Finset (PlatosKey.Clause V)} {B : Finset (PlatosKey.Reuse.Block V)}
+  {c : PlatosKey.Reuse.Block V} {d : ℕ} {R : Type} [inst : CommRing R] {t : Finset V} {f : PlatosKey.Word V → R}
+  {b : PlatosKey.Reuse.Block V},
+  PlatosKey.Reuse.Known Φ B b →
+    t.card ≤ d →
+      PlatosKey.Reuse.On t f →
+        (∀ (w : PlatosKey.Word V), c.hit w → f w ≠ 0 → b.hit w) → PlatosKey.Reuse.Derive Φ B c d f
+PlatosKey.Reuse.Derive.add : ∀ {V : Type} {Φ : Finset (PlatosKey.Clause V)} {B : Finset (PlatosKey.Reuse.Block V)}
+  {c : PlatosKey.Reuse.Block V} {d : ℕ} {R : Type} [inst : CommRing R] {f g : PlatosKey.Word V → R},
+  PlatosKey.Reuse.Derive Φ B c d f → PlatosKey.Reuse.Derive Φ B c d g → PlatosKey.Reuse.Derive Φ B c d (f + g)
+PlatosKey.Reuse.Derive.mul : ∀ {V : Type} {Φ : Finset (PlatosKey.Clause V)} {B : Finset (PlatosKey.Reuse.Block V)}
+  {c : PlatosKey.Reuse.Block V} {d : ℕ} {R : Type} [inst : CommRing R] {f g : PlatosKey.Word V → R},
+  PlatosKey.Reuse.Derive Φ B c d f →
+    PlatosKey.Reuse.Low d g → PlatosKey.Reuse.Low d (f * g) → PlatosKey.Reuse.Derive Φ B c d (f * g)
+PlatosKey.Reuse.Derive.change : ∀ {V : Type} {Φ : Finset (PlatosKey.Clause V)} {B : Finset (PlatosKey.Reuse.Block V)}
+  {c : PlatosKey.Reuse.Block V} {d : ℕ} {R S : Type} [inst : CommRing R] [inst_1 : CommRing S]
+  {f : PlatosKey.Word V → R} {g : PlatosKey.Word V → S} {t : Finset V},
+  PlatosKey.Reuse.Derive Φ B c d f →
+    t.card ≤ d →
+      PlatosKey.Reuse.On t f →
+        PlatosKey.Reuse.On t g → (∀ (w : PlatosKey.Word V), f w = 0 → g w = 0) → PlatosKey.Reuse.Derive Φ B c d g
+PlatosKey.Reuse.Derive.linear : ∀ {V : Type} {Φ : Finset (PlatosKey.Clause V)} {B : Finset (PlatosKey.Reuse.Block V)}
+  {c : PlatosKey.Reuse.Block V} {d : ℕ} {R S : Type} [inst : CommRing R] [inst_1 : CommRing S]
+  {f : PlatosKey.Word V → R} (a : R → S),
+  a 0 = 0 →
+    (∀ (u v : R), a (u + v) = a u + a v) → PlatosKey.Reuse.Derive Φ B c d f → PlatosKey.Reuse.Derive Φ B c d (a ∘ f)
+def PlatosKey.Reuse.Learn : {V : Type} →
+  Finset (PlatosKey.Clause V) → ℕ → Finset (PlatosKey.Reuse.Block V) → PlatosKey.Reuse.Block V → Prop :=
+fun {V} Φ d B c => ∃ R x b, b ≠ 0 ∧ PlatosKey.Reuse.Derive Φ B c d fun x => b
+inductive PlatosKey.Reuse.Run : {V : Type} → Finset (PlatosKey.Clause V) → ℕ → Finset (PlatosKey.Reuse.Block V) → Prop
+number of parameters: 3
+constructors:
+PlatosKey.Reuse.Run.nil : ∀ {V : Type} {Φ : Finset (PlatosKey.Clause V)} {d : ℕ}, PlatosKey.Reuse.Run Φ d ∅
+PlatosKey.Reuse.Run.step : ∀ {V : Type} {Φ : Finset (PlatosKey.Clause V)} {d : ℕ} {B : Finset (PlatosKey.Reuse.Block V)}
+  {c : PlatosKey.Reuse.Block V},
+  PlatosKey.Reuse.Run Φ d B → PlatosKey.Reuse.Learn Φ d B c → PlatosKey.Reuse.Run Φ d (insert c B)
+def PlatosKey.Unique.Short : {V : Type} → ℕ → Finset (PlatosKey.Reuse.Block V) → Prop :=
+fun {V} d B => ∀ c ∈ B, c.vars.card ≤ d
+def PlatosKey.Unique.Proves : {V R : Type} →
+  [CommRing R] → Finset (PlatosKey.Clause V) → ℕ → (PlatosKey.Word V → R) → Prop :=
+fun {V R} [CommRing R] Φ d f =>
+  ∃ B, PlatosKey.Reuse.Run Φ d B ∧ PlatosKey.Unique.Short d B ∧ PlatosKey.Reuse.Derive Φ B (PlatosKey.Reuse.bot V) d f
+def PlatosKey.Unique.lengthAt : ℕ → ℕ :=
+fun k => 2 ^ 128 * k
+def PlatosKey.Unique.Model : {V : Type} → Finset (PlatosKey.Clause V) → PlatosKey.Word V → Prop :=
+fun {V} Φ w => ∀ c ∈ Φ, ¬c.fails w
+def PlatosKey.Unique.Accepts : {P K I J : Type} →
+  [Field K] → [Fintype I] → (PlatosKey.Word P → J → I → K) → PlatosKey.Word P → Prop :=
+fun {P K I J} [Field K] [Fintype I] B z => ∃ v, v ≠ 0 ∧ ∀ (j : J), ∑ i, B z j i * v i = 0
+def PlatosKey.Unique.Signal : {P V K I J : Type} →
+  [Field K] →
+    [Fintype I] →
+      Finset (PlatosKey.Clause V) →
+        (P → V) → PlatosKey.Word V → ℕ → (PlatosKey.Word P → J → I → K) → (I → PlatosKey.Word V → K) → Prop :=
+fun {P V K I J} [Field K] [Fintype I] Φ sel plant d B f =>
+  (∀ (i : I), PlatosKey.Reuse.Low d (f i)) ∧
+    (∃ i, f i plant ≠ 0) ∧ ∀ (j : J), PlatosKey.Unique.Proves Φ d fun w => ∑ i, B (w ∘ sel) j i * f i w
+def PlatosKey.Unique.pencil : {P I T K : Type} →
+  [Field K] → (T → I → I → K) → (PlatosKey.Word P → T → K) → PlatosKey.Word P → T × I → I → K :=
+fun {P I T K} [Field K] M e z j i => M j.1 j.2 i - if i = j.2 then e z j.1 else 0
+def PlatosKey.Unique.scalar : {P : Type} → (K : Type) → [Field K] → PlatosKey.Word P → P → Unit → Unit → K :=
+fun {P} K [Field K] z p x x_1 => PlatosKey.Unique.label K z p
+def PlatosKey.Unique.label : {P : Type} → (K : Type) → [Field K] → PlatosKey.Word P → P → K :=
+fun {P} K [Field K] z p => if z p = true then 1 else 0
+def PlatosKey.Unique.Hard : {P V : Type} →
+  [Fintype P] → Finset (PlatosKey.Clause V) → (P → V) → PlatosKey.Word V → ℕ → Prop :=
+fun {P V} [Fintype P] Φ sel plant k =>
+  ∀ d ≤ k,
+    ∀ (K I J : Type) [inst_1 : Field K] [inst_2 : Fintype I] (B : PlatosKey.Word P → J → I → K)
+      (f : I → PlatosKey.Word V → K),
+      PlatosKey.Unique.Signal Φ sel plant d B f →
+        2 ^ (Fintype.card P / 2) < (Finset.filter (PlatosKey.Unique.Accepts B) Finset.univ).card
+PlatosKey.Unique.unique_readouts (k : ℕ) (hk : 0 < k) :
+  ∃ V x Φ sel,
+    Function.Injective sel ∧
+      PlatosKey.Unique.lengthAt k ≤ Fintype.card V ∧
+        Fintype.card V + Φ.card ≤ 2 ^ 52 * PlatosKey.Unique.lengthAt k ∧
+          (∃! w, PlatosKey.Unique.Model Φ w) ∧
+            (PlatosKey.Unique.Model Φ fun x => false) ∧
+              (∀ d ≤ k,
+                  ∀ (K I J : Type) [inst : Field K] [inst_1 : Fintype I]
+                    (B : PlatosKey.Word (Fin (PlatosKey.Unique.lengthAt k)) → J → I → K) (f : I → PlatosKey.Word V → K),
+                    PlatosKey.Unique.Signal Φ sel (fun x => false) d B f →
+                      2 ^ (PlatosKey.Unique.lengthAt k / 2) <
+                        (Finset.filter (PlatosKey.Unique.Accepts B) Finset.univ).card) ∧
+                (∀ d ≤ k,
+                    ∀ (K I T : Type) [inst : Field K] [inst_1 : Fintype I] (M : T → I → I → K)
+                      (e : PlatosKey.Word (Fin (PlatosKey.Unique.lengthAt k)) → T → K),
+                      Function.Injective e →
+                        ∀ (f : I → PlatosKey.Word V → K),
+                          ¬PlatosKey.Unique.Signal Φ sel (fun x => false) d (PlatosKey.Unique.pencil M e) f) ∧
+                  ∀ (K : Type) [inst : Field K],
+                    (PlatosKey.Unique.Signal Φ sel (fun x => false) (Fintype.card V)
+                        (PlatosKey.Unique.pencil (PlatosKey.Unique.scalar K fun x => false) (PlatosKey.Unique.label K))
+                        fun x x_1 => 1) ∧
+                      ∀ (z : PlatosKey.Word (Fin (PlatosKey.Unique.lengthAt k))),
+                        PlatosKey.Unique.Accepts
+                            (PlatosKey.Unique.pencil (PlatosKey.Unique.scalar K fun x => false)
+                              (PlatosKey.Unique.label K))
+                            z ↔
+                          z = fun x => false
+PlatosKey.Unique.no_eigen_readout (n : ℕ) (big : 3 * 2 ^ 128 ≤ n) :
+  ∃ V x Φ sel,
+    Function.Injective sel ∧
+      n ≤ Fintype.card V ∧
+        Fintype.card V + Φ.card ≤ 2 ^ 53 * n ∧
+          (∀ (w : PlatosKey.Word V), PlatosKey.Unique.Model Φ w ↔ w = fun x => false) ∧
+            ∀ d ≤ n / 2 ^ 128,
+              ∀ (K I T : Type) [inst : Field K] [inst_1 : Fintype I] (M : T → I → I → K)
+                (e : PlatosKey.Word (Fin n) → T → K),
+                Function.Injective e →
+                  ∀ (f : I → PlatosKey.Word V → K),
+                    ¬PlatosKey.Unique.Signal Φ sel (fun x => false) d (PlatosKey.Unique.pencil M e) f
+PlatosKey.Unique.compress {P V I T K : Type} [Field K] [Fintype I] {d k : ℕ} {Φ : Finset (PlatosKey.Clause V)}
+  {sel : P → V} {plant : PlatosKey.Word V} {M : T → I → I → K} {e : PlatosKey.Word P → T → K}
+  {f : I → PlatosKey.Word V → K} [Fintype V] (cap : d ≤ k) (room : k ≤ Fintype.card V)
+  (h : PlatosKey.Unique.Signal Φ sel plant d (PlatosKey.Unique.pencil M e) f) :
+  ∃ L x N g,
+    Fintype.card L ≤ (Fintype.card V).choose k * 2 ^ k ∧
+      PlatosKey.Unique.Signal Φ sel plant d (PlatosKey.Unique.pencil N e) g
+PlatosKey.Unique.impossible {P V I T K : Type} [Field K] [Fintype I] {d : ℕ} {Φ : Finset (PlatosKey.Clause V)}
+  {sel : P → V} {plant : PlatosKey.Word V} {M : T → I → I → K} {e : PlatosKey.Word P → T → K}
+  {f : I → PlatosKey.Word V → K} [Fintype V] [Fintype P] {n m : ℕ} (big : 2 ^ 128 ≤ n) (room : n ≤ Fintype.card V)
+  (size : Fintype.card V ≤ 2 ^ 53 * n) (exp : n / 3 ≤ m) (cap : d ≤ n / 2 ^ 128)
+  (h :
+    ∀ (L U : Type) [inst : Fintype L] (B : PlatosKey.Word P → U → L → K) (g : L → PlatosKey.Word V → K),
+      PlatosKey.Unique.Signal Φ sel plant d B g → 2 ^ m < (Finset.filter (PlatosKey.Unique.Accepts B) Finset.univ).card)
+  (sep : Function.Injective e) : ¬PlatosKey.Unique.Signal Φ sel plant d (PlatosKey.Unique.pencil M e) f
+PlatosKey.Unique.all_lengths (n : ℕ) (big : 3 * 2 ^ 128 ≤ n) (P : Type) [Fintype P] (hp : Fintype.card P = n) :
+  ∃ V x Φ sel,
+    Function.Injective sel ∧
+      n ≤ Fintype.card V ∧
+        Fintype.card V + Φ.card ≤ 2 ^ 53 * n ∧
+          (∀ (w : PlatosKey.Word V), PlatosKey.Unique.Model Φ w ↔ w = fun x => false) ∧
+            ∀ d ≤ n / 2 ^ 128,
+              ∀ (K I J : Type) [inst : Field K] [inst_1 : Fintype I] (B : PlatosKey.Word P → J → I → K)
+                (f : I → PlatosKey.Word V → K),
+                PlatosKey.Unique.Signal Φ sel (fun x => false) d B f →
+                  2 ^ (n / 3) < (Finset.filter (PlatosKey.Unique.Accepts B) Finset.univ).card
+PlatosKey.Unique.family (k : ℕ) (hk : 0 < k) (P : Type) [Fintype P]
+  (hp : Fintype.card P = PlatosKey.Unique.lengthAt k) :
+  ∃ V x Φ sel,
+    Function.Injective sel ∧
+      Fintype.card P ≤ Fintype.card V ∧
+        Fintype.card V + Φ.card ≤ 2 ^ 52 * Fintype.card P ∧
+          (∀ (w : PlatosKey.Word V), PlatosKey.Unique.Model Φ w ↔ w = fun x => false) ∧
+            PlatosKey.Unique.Hard Φ sel (fun x => false) k
+PlatosKey.Unique.kernels {P H V K I J : Type} [Field K] [Fintype I] {d r D : ℕ} [Fintype P] [Fintype H]
+  {G : PlatosKey.Unique.Graph P H} [Nonempty P] {Φ : Finset (PlatosKey.Clause V)} {sel : P → V}
+  {plant : PlatosKey.Word V} {B : PlatosKey.Word P → J → I → K} {f : I → PlatosKey.Word V → K}
+  {C : Finset (PlatosKey.Word P)} (closed : PlatosKey.Unique.AdditiveSet C)
+  (E : PlatosKey.Word P → PlatosKey.Unique.Choice P H → PlatosKey.Word V) (a : PlatosKey.Unique.Sparse G)
+  (b : PlatosKey.Unique.Expands G (r + r)) (cap : 18 * d ≤ r)
+  (m : ∀ (z : PlatosKey.Word P), PlatosKey.Unique.LocalMap (E z) 6)
+  (n : ∀ (x : PlatosKey.Unique.Choice P H), PlatosKey.Unique.LocalMap (fun z => E z x) 48)
+  (ax : ∀ z ∈ C, ∀ q ∈ Φ, PlatosKey.Unique.Holds G r (E z) (PlatosKey.Reuse.input q))
+  (read : ∀ (z : PlatosKey.Word P) (x : PlatosKey.Unique.Choice P H), E z x ∘ sel = z)
+  (start : ∀ (x : PlatosKey.Unique.Choice P H), E (fun x => false) x = plant) (size : 48 * d ≤ D)
+  (room : D ≤ Fintype.card P) (cert : PlatosKey.Unique.Signal Φ sel plant d B f) :
+  C.card ≤ (Fintype.card P).choose D * 2 ^ D * (Finset.filter (PlatosKey.Unique.Accepts B) Finset.univ).card
+PlatosKey.Unique.dimension {P I T K : Type} [Field K] [Fintype I] [Fintype P] (M : T → I → I → K)
+  (e : PlatosKey.Word P → T → K) (sep : Function.Injective e) :
+  (Finset.filter (PlatosKey.Unique.Accepts (PlatosKey.Unique.pencil M e)) Finset.univ).card ≤ Fintype.card I
+PlatosKey.Unique.exact_signal {V P : Type} [Fintype V] [Nonempty V] {Φ : Finset (PlatosKey.Clause V)}
+  {plant : PlatosKey.Word V} (K : Type) [Field K] (sel : P → V)
+  (unique : ∀ (w : PlatosKey.Word V), PlatosKey.Unique.Model Φ w ↔ w = plant) :
+  (PlatosKey.Unique.Signal Φ sel plant (Fintype.card V)
+      (PlatosKey.Unique.pencil (PlatosKey.Unique.scalar K (plant ∘ sel)) (PlatosKey.Unique.label K)) fun x x_1 => 1) ∧
+    ∀ (z : PlatosKey.Word P),
+      PlatosKey.Unique.Accepts
+          (PlatosKey.Unique.pencil (PlatosKey.Unique.scalar K (plant ∘ sel)) (PlatosKey.Unique.label K)) z ↔
+        z = plant ∘ sel
+PlatosKey.Unique.certified {V H P R : Type} {G : PlatosKey.Unique.Graph P H} {d r : ℕ} {Φ : Finset (PlatosKey.Clause V)}
+  {σ : PlatosKey.Unique.Choice P H → PlatosKey.Word V} [Fintype P] [Fintype H] [CommRing R]
+  (a : PlatosKey.Unique.Sparse G) (b : PlatosKey.Unique.Expands G (r + r)) (cap : 18 * d ≤ r)
+  (m : PlatosKey.Unique.LocalMap σ 6) (ax : ∀ q ∈ Φ, PlatosKey.Unique.Holds G r σ (PlatosKey.Reuse.input q))
+  {f : PlatosKey.Word V → R} (h : PlatosKey.Unique.Proves Φ d f) : PlatosKey.Unique.Error G r r (f ∘ σ)
+PlatosKey.Unique.project {P H K : Type} [CommRing K] {G : PlatosKey.Unique.Graph P H} {r : ℕ} {A : Finset H → Prop}
+  {f : PlatosKey.Unique.Choice P H → K} [Fintype H] [Fintype P] (small : PlatosKey.Unique.Sparse G)
+  (ex : PlatosKey.Unique.Expands G (r + r)) (h : PlatosKey.Unique.Error G r r f) (low : PlatosKey.Unique.Space A f) :
+  PlatosKey.Unique.Waste G r A f
+PlatosKey.Unique.Net.compile {P Q H : Type} [Fintype P] [Fintype Q] [Fintype H] (A : PlatosKey.Unique.Graph P Q)
+  (G : PlatosKey.Unique.Graph P H) {L : ℕ} (big : 3 ≤ Fintype.card (PlatosKey.Unique.Net.V A G))
+  (a : PlatosKey.Unique.Thin A 48) (b : PlatosKey.Unique.Sparse G) (c : PlatosKey.Unique.Thin G L) :
+  PlatosKey.Unique.Bank G (PlatosKey.Unique.code A) (PlatosKey.Unique.Net.view A G) (PlatosKey.Unique.Net.Tests A G)
+    (PlatosKey.Unique.Net.cost (Fintype.card P) (Fintype.card Q) (Fintype.card H) L)
+PlatosKey.Unique.Net.only {P Q H : Type} [Fintype P] [Fintype Q] [Fintype H] (A : PlatosKey.Unique.Graph P Q)
+  (G : PlatosKey.Unique.Graph P H) (a : PlatosKey.Unique.Sparse A) (b : PlatosKey.Unique.Expands A (Fintype.card H))
+  (w : PlatosKey.Word (PlatosKey.Unique.Net.V A G)) (test : PlatosKey.Unique.Net.Tests A G w) : w = fun x => false
+PlatosKey.Unique.obtain_graph (P : Type) [Fintype P] (m R t : ℕ) (pm : 0 < m) (pR : 0 < R)
+  (lim : PlatosKey.Unique.loss * R * t ≤ m) (hp : Fintype.card P = R * m) :
+  ∃ J x D,
+    Fintype.card J ≤ 2 * m ∧ PlatosKey.Unique.Sparse D ∧ PlatosKey.Unique.Expands D t ∧ PlatosKey.Unique.Thin D (6 * R)
+'PlatosKey.Unique.LocalMap.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.LocalMap.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.Error.widen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.Error.times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.Error.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.Error.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.Error.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.Bank.and' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.Bank.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.Bank.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.fac' depends on axioms: [propext, Quot.sound]
+'PlatosKey.Unique.choose_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.scope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.low_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.unpack_digit' depends on axioms: [propext, Quot.sound]
+'PlatosKey.Unique.digit_unpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.xor_eq' depends on axioms: [propext, Quot.sound]
+'PlatosKey.Unique.mem_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.zero_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.code_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.code_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.Net.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.eigen_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.signals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.exact_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.gates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.any_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.odd_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.Closed.union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.Covers.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.Net.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.Net.blank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.Net.inLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.Net.inShared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.Net.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.Net.plant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.Net.only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.completions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.all_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.reduce_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.rank_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.no_eigen_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.unique_readouts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.Space.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.Space.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.Waste.space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.Error.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.integrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.kernels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.leak_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.sample_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.Net.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.incidences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.split_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.obtain_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.charts_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.low_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.covering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlatosKey.Unique.functional' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  84 declarations audited
+$ lake env leanchecker --fresh -v PlatosKey.Unique.Paper
+replaying PlatosKey.Unique.Paper with --fresh
+PASS  Lean kernel replay from empty environment
+$ lake env leanexport PlatosKey.Unique.Paper -- PlatosKey.Unique.Bank.all PlatosKey.Unique.Bank.and PlatosKey.Unique.Bank.up PlatosKey.Unique.Closed.union PlatosKey.Unique.Covers.sub PlatosKey.Unique.Error.constant PlatosKey.Unique.Error.linear PlatosKey.Unique.Error.localize PlatosKey.Unique.Error.support PlatosKey.Unique.Error.times PlatosKey.Unique.Error.widen PlatosKey.Unique.LocalMap.joint PlatosKey.Unique.LocalMap.low PlatosKey.Unique.Net.blank PlatosKey.Unique.Net.compile PlatosKey.Unique.Net.inLabels PlatosKey.Unique.Net.inShared PlatosKey.Unique.Net.only PlatosKey.Unique.Net.plant PlatosKey.Unique.Net.read PlatosKey.Unique.Net.size PlatosKey.Unique.Net.total PlatosKey.Unique.Space.pull PlatosKey.Unique.Space.sub PlatosKey.Unique.Waste.space PlatosKey.Unique.all_lengths PlatosKey.Unique.any_step PlatosKey.Unique.atom PlatosKey.Unique.boundary PlatosKey.Unique.certified PlatosKey.Unique.charts_card PlatosKey.Unique.choose_bound PlatosKey.Unique.closure PlatosKey.Unique.code_add PlatosKey.Unique.code_size PlatosKey.Unique.completions PlatosKey.Unique.compress PlatosKey.Unique.covering PlatosKey.Unique.difference PlatosKey.Unique.digit_unpack PlatosKey.Unique.dimension PlatosKey.Unique.distance PlatosKey.Unique.eigen_independent PlatosKey.Unique.entropy PlatosKey.Unique.exact_signal PlatosKey.Unique.fac PlatosKey.Unique.family PlatosKey.Unique.full PlatosKey.Unique.functional PlatosKey.Unique.gates PlatosKey.Unique.geometric PlatosKey.Unique.impossible PlatosKey.Unique.incidences PlatosKey.Unique.integrate PlatosKey.Unique.invariant PlatosKey.Unique.kernels PlatosKey.Unique.leak_bound PlatosKey.Unique.low_guard PlatosKey.Unique.low_span PlatosKey.Unique.many PlatosKey.Unique.mass PlatosKey.Unique.mem_code PlatosKey.Unique.no_eigen_readout PlatosKey.Unique.obtain_graph PlatosKey.Unique.odd_step PlatosKey.Unique.peel PlatosKey.Unique.project PlatosKey.Unique.rank_limit PlatosKey.Unique.reduce_signal PlatosKey.Unique.sample_exists PlatosKey.Unique.scope PlatosKey.Unique.separate PlatosKey.Unique.separates PlatosKey.Unique.signals PlatosKey.Unique.split_graph PlatosKey.Unique.tail PlatosKey.Unique.times PlatosKey.Unique.tiny PlatosKey.Unique.triple PlatosKey.Unique.unique_readouts PlatosKey.Unique.unpack_digit PlatosKey.Unique.valid PlatosKey.Unique.xor_eq PlatosKey.Unique.zero_code
+$ nanoda_bin <temporary config>
+Checked 17516 declarations with no errors
+PASS  Nanoda verified all exported claims and their dependencies
+All requested checks passed.
